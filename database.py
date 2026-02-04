@@ -13,9 +13,9 @@ def get_db_client():
     if db.client is None:
         MONGO_URI = os.getenv("MONGO_URI")
         if not MONGO_URI:
-            raise Exception("❌ MONGO_URI not found in .env")
+            raise Exception("MONGO_URI not found in .env")
         db.client = MongoClient(MONGO_URI)
-        print("✅ Connected to MongoDB")
+        print("Connected to MongoDB")
     return db.client
 
 def get_collection():
@@ -25,4 +25,4 @@ def get_collection():
 def close_mongo_connection():
     if db.client:
         db.client.close()
-        print("❌ Closed MongoDB connection")
+        print("Closed MongoDB connection")

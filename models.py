@@ -44,6 +44,7 @@ class ExtractedData(BaseModel):
     raw_html: Optional[str] = None
     tags: List[str] = []
     domain: Optional[str] = None
+    graph_data: Optional[List[Dict[str, Any]]] = None
     timestamp: datetime = Field(default_factory=datetime.now)
 
 class ExtractionResponse(BaseModel):

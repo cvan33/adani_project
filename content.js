@@ -92,7 +92,27 @@ function startRealtimeExtraction() {
   };
 }
 // changes start here
+// changes start here
+const payload = {
+  url: window.location.href,
+  title: document.title,
+  extraction_type: "full_page",
+  full_text: latestData.text.join("\n"),
+  structured_data: {
+    lists: [latestData.text],
+    tables: []
+  },
+  graph_data: latestData.charts,
+  metadata: {
+    headings: [],
+    links: [],
+    images: []
+  }
+};
+
+console.log("Sending payload to backend:", payload);
+
 chrome.runtime.sendMessage({
   type: "SEND_TO_BACKEND",
-  extracteddata: latestData
+  extracteddata: payload
 });

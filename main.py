@@ -44,7 +44,7 @@ def store_data(data: ExtractedData, collection: Collection = Depends(get_collect
         }
 
     except Exception as e:
-        print("❌ ERROR OCCURRED:")
+        print("ERROR OCCURRED:")
         traceback.print_exc()
 
         raise HTTPException(status_code=500, detail=str(e))
